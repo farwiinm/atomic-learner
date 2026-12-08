@@ -68,7 +68,7 @@ export default async function PortalAttemptsPage() {
                         a.status === "submitted"
                           ? "bg-amber-soft text-amber"
                           : a.status === "reviewed"
-                            ? "bg-teal-soft text-teal"
+                            ? "bg-teal-soft text-teal-deep"
                             : "bg-blue-soft text-blue"
                       }`}
                     >

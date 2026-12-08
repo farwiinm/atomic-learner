@@ -1,19 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import MobileCtaBar from "@/components/MobileCtaBar";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import StructuredData from "@/components/StructuredData";
 import Analytics from "@/components/Analytics";
-import { SITE_URL } from "@/lib/site";
-
-const display = localFont({
-  src: "../public/fonts/PlusJakartaSans-Variable.ttf",
-  variable: "--font-display-src",
-  weight: "200 800",
-  display: "swap",
-});
+import { SITE_URL } from "@/content/site";
 
 const body = localFont({
   src: "../public/fonts/Inter-Variable.ttf",
@@ -22,16 +15,16 @@ const body = localFont({
   display: "swap",
 });
 
+export const viewport: Viewport = { themeColor: "#0B1E3C", width: "device-width", initialScale: 1 };
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Tandem Learner | Cambridge & Edexcel Tuition in Colombo",
+  title: "Tandem Learner | Cambridge & Edexcel Online Tutor",
   description:
-    "One-to-one Cambridge and Edexcel (London) tuition for Grades 10 to 13. Online or in person at Kalubowila, Colombo. Book a free trial class.",
-  openGraph: {
-    siteName: "Tandem Learner",
-    type: "website",
-    locale: "en_LK",
-  },
+    "Live 1:1 online Cambridge and Edexcel tutoring for O Level, IGCSE, A Level and IAL. Your first class is free.",
+  openGraph: { siteName: "Tandem Learner", type: "website", locale: "en" },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
   verification: {
     google: "1rnftlxNeddtg0hl6rX5rKW95GqqklpIUcWIFqPYwcE",
   },
@@ -45,21 +38,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable}`}
+      className={`${body.variable}`}
       style={
         {
-          "--font-display-src": display.style.fontFamily,
           "--font-body-src": body.style.fontFamily,
         } as React.CSSProperties
       }
     >
-      <body className="antialiased pb-[74px] md:pb-0">
+      <body className="antialiased">
         <StructuredData />
         <Analytics />
         <Header />
         {children}
         <Footer />
-        <MobileCtaBar />
+        <FloatingWhatsApp />
       </body>
     </html>
   );

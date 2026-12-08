@@ -87,7 +87,7 @@ export default async function AssessmentDetailPage({
           <span
             className={`px-3 py-1.5 rounded-full text-[12.5px] font-semibold ${
               assessment.is_published
-                ? "bg-teal-soft text-teal"
+                ? "bg-teal-soft text-teal-deep"
                 : "bg-amber-soft text-amber"
             }`}
           >
@@ -121,7 +121,7 @@ export default async function AssessmentDetailPage({
         {studentUrl && (
           <div className="flex items-center gap-2 bg-teal-soft border border-teal/30 rounded-xl px-4 py-3 mb-4 text-[13.5px]">
             <code className="flex-1 break-all">{studentUrl}</code>
-            <Copy size={16} className="shrink-0 text-teal" />
+            <Copy size={16} className="shrink-0 text-teal-deep" />
           </div>
         )}
         <form
@@ -192,7 +192,7 @@ export default async function AssessmentDetailPage({
                     <li
                       key={opt.id}
                       className={
-                        opt.is_correct ? "text-teal font-semibold" : ""
+                        opt.is_correct ? "text-teal-deep font-semibold" : ""
                       }
                     >
                       {opt.is_correct ? "✓ " : "• "}

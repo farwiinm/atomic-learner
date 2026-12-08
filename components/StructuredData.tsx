@@ -1,25 +1,28 @@
-import { ADDRESS, NEARBY_AREAS, PHONE_DISPLAY, PRICE_RANGE, SITE_URL } from "@/lib/site";
+import JsonLd from "./JsonLd";
+import { BUSINESS_NAME, EMAIL, PRICES, SITE_URL } from "@/content/site";
+import { contactPoint, orgId } from "@/lib/seo";
 
+/** Site-wide: the organisation and the website. */
 export default function StructuredData() {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    "@id": `${SITE_URL}/#organization`,
-    name: "Tandem Learner",
-    url: SITE_URL,
-    description:
-      "One-to-one Cambridge and Edexcel (London) tuition for Grades 10 to 13 in Mathematics, ICT, Computer Science, Physics, Chemistry and Biology. Online or in person in Kalubowila.",
-    priceRange: PRICE_RANGE,
-    ...(PHONE_DISPLAY ? { telephone: PHONE_DISPLAY } : {}),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: ADDRESS.street,
-      addressLocality: ADDRESS.area,
-      addressRegion: ADDRESS.city,
-      addressCountry: ADDRESS.country,
-    },
-    areaServed: ["Colombo", ...NEARBY_AREAS],
-    knowsLanguage: "en",
-  };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return (
+    <JsonLd
+      data={[
+        {
+          "@context": "https://schema.org",
+          "@type": "EducationalOrganization",
+          "@id": orgId,
+          name: BUSINESS_NAME,
+          url: SITE_URL,
+          logo: `${SITE_URL}/icon.svg`,
+          description:
+            "Live one-to-one online tutoring for Cambridge and Edexcel students. Maths, Physics, Chemistry, Biology, Computer Science and ICT.",
+          email: EMAIL,
+          priceRange: `USD ${PRICES[0].usd} - USD ${PRICES[1].usd}`,
+          knowsLanguage: "en",
+          contactPoint,
+        },
+        { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: BUSINESS_NAME, inLanguage: "en", publisher: { "@id": orgId } },
+      ]}
+    />
+  );
 }

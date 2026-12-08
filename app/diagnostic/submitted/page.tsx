@@ -11,7 +11,7 @@ export default function DiagnosticSubmittedPage() {
     <main className="py-20">
       <div className="container-page max-w-[560px] text-center">
         <div className="w-14 h-14 rounded-full bg-teal-soft flex items-center justify-center mx-auto mb-6">
-          <CheckCircle2 size={28} className="text-teal" />
+          <CheckCircle2 size={28} className="text-teal-deep" />
         </div>
         <h1 className="text-[26px] font-extrabold text-navy mb-4">Diagnostic Submitted</h1>
         <p className="text-muted text-[15.5px]">

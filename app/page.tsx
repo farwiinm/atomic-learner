@@ -1,127 +1,103 @@
 import type { Metadata } from "next";
-import { Button } from "@/components/Button";
-import { FaqSection, FinalCta, Hero, Section, Steps, Ticks } from "@/components/Blocks";
+import { pageMeta } from "@/lib/seo";
+import Link from "next/link";
+import { FaqSection, FinalCta, Section, Steps, Ticks } from "@/components/Blocks";
 import PriceTable from "@/components/PriceTable";
-import { FAQ_ITEMS } from "@/lib/faq";
-import { ADDRESS_LINE, MAPS_LINK, NEARBY_AREAS, SITE_URL, SUBJECTS, WEEKLY_CAPACITY } from "@/lib/site";
-import { BookOpen, FolderOpen, PenLine } from "lucide-react";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { TEACHER } from "@/content/site";
+import { SUBJECTS, isPublished } from "@/content/subjects";
 
-export const metadata: Metadata = {
-  title: { absolute: "Cambridge & Edexcel Tuition in Colombo | Tandem Learner" },
+export const metadata: Metadata = pageMeta({
+  title: "Cambridge & Edexcel Online Tutor | Tandem Learner",
   description:
-    "One-to-one Cambridge and Edexcel (London) classes for Grades 10 to 13 in English. Maths, ICT, Computer Science and Sciences. Book a free trial class.",
-  alternates: { canonical: `${SITE_URL}/` },
-};
+    "Live 1:1 online Cambridge and Edexcel tutoring, in your time zone. Maths, Physics, Chemistry, Biology, Computer Science, ICT. IGCSE, O Level, AS and A Level. First class free.",
+  path: "/",
+});
 
 export default function Home() {
   return (
     <main>
-      <Hero
-        eyebrow="Edexcel (London) and Cambridge · Grades 10 to 13"
-        h1="Cambridge and Edexcel (London) Tuition in Colombo: 1:1 Classes for Grades 10 to 13"
-        aside={<PriceTable dark />}
-      >
-        <p className="text-[18px] text-muted max-w-[520px] mb-7">
-          Tandem Learner offers Cambridge and Edexcel tuition in Colombo for O/L and A/L students. Every class is one to
-          one, in English, online or in person in Kalubowila.
-        </p>
-        <div className="flex flex-wrap gap-3.5 mb-7">
-          <Button href="/book-free-trial">Book free trial</Button>
-          <Button href="/fees" variant="secondary">
-            See all fees
-          </Button>
+      {/* Hero */}
+      <section className="bg-navy text-white">
+        <div className="container-page py-14 md:py-24 grid gap-10 md:gap-14 md:grid-cols-[1.15fr_0.85fr] items-center">
+          <div>
+            <h1 className="text-[34px] md:text-[54px] font-extrabold leading-[1.08] mb-5">
+              Cambridge and Edexcel tutor. Live 1:1 online. <span className="text-teal">Your first class is free.</span>
+            </h1>
+            <p className="text-[17px] md:text-[19px] text-white/80 max-w-[540px] mb-7">
+              Maths, Physics, Chemistry, Biology, Computer Science and ICT for IGCSE, O Level, AS and A Level. One teacher, one student, on
+              Google Meet.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <WhatsAppButton pageCode="HOME" label="Message us on WhatsApp" />
+              <span className="text-[15px] font-semibold text-white/90">Classes in your time zone.</span>
+            </div>
+          </div>
+          <div>
+            <PriceTable dark />
+          </div>
         </div>
-        <Ticks items={["Free trial class, online or in person", "One-to-one classes only", `Up to ${WEEKLY_CAPACITY} students a week`]} />
-      </Hero>
+      </section>
 
-      <Section id="what-you-get" title="What students get" intro="A clear plan, regular practice and a monthly report, from one teacher.">
-        <div className="grid md:grid-cols-2 gap-x-12 gap-y-4 max-w-[980px]">
-          <Ticks
-            items={[
-              "One-to-one classes, live online or in person.",
-              "A personalised path that shows where the student stands against their exam date.",
-              "Free access to our interactive learning platform, where each class lesson is saved.",
-            ]}
-          />
-          <Ticks
-            items={[
-              "Topical past paper drills, with a review test after every 5 to 10 topics.",
-              "Full past papers once the syllabus plan is complete.",
-              "A monthly progress report for one parent, on WhatsApp or their preferred platform.",
-            ]}
-          />
-        </div>
-      </Section>
-
+      {/* How it works */}
       <Section id="how-it-works" title="How it works">
         <Steps />
       </Section>
 
-      <Section id="subjects" title="Subjects we teach" intro="For Edexcel (London) and Cambridge students in Grades 10 to 13.">
-        <div className="flex flex-wrap gap-3">
-          {SUBJECTS.map((s) => (
-            <span key={s} className="bg-card border border-line rounded-full px-6 py-3 text-[16px] font-semibold text-navy">
-              {s}
-            </span>
-          ))}
+      {/* What you get */}
+      <Section id="what-you-get" tone="mist" title="What you get" intro="One teacher. A plan. Regular practice. Clear reporting.">
+        <div className="grid md:grid-cols-2 gap-x-12 gap-y-4 max-w-[980px]">
+          <Ticks
+            items={[
+              "Live one-to-one classes on Google Meet.",
+              "A study plan within 24 hours of the free class.",
+              "Free access to our learning platform.",
+              "Classes in your time zone. Tell us when you are free and we suggest slots.",
+            ]}
+          />
+          <Ticks
+            items={[
+              "A monthly progress report for one parent.",
+              "Exam-style questions in every class.",
+              "The same price for every family. No discounts, no surprises.",
+            ]}
+          />
         </div>
-        <p className="text-[14.5px] text-muted mt-5 max-w-[640px]">
-          ICT and Computer Science are separate subjects with separate syllabuses, so each has its own class plan.
-        </p>
       </Section>
 
-      <Section
-        id="platform"
-        title="Your lessons, kept in one place"
-        intro="We use an interactive learning platform in class. Each lesson taught in class is saved there as a full lesson, so a student can return to it later and understand the topic again."
-      >
-        <div className="grid sm:grid-cols-3 gap-4 max-w-[900px]">
-          {[
-            [BookOpen, "Learn", "The lessons taught in class, organised by topic."],
-            [FolderOpen, "Revise", "Short notes for quick revision."],
-            [PenLine, "Practice", "Practice questions and past paper questions."],
-          ].map(([Icon, title, line]) => {
-            const I = Icon as typeof BookOpen;
-            return (
-              <div key={title as string} className="bg-card border border-line rounded-[18px] p-5">
-                <I size={22} className="text-teal mb-3" />
-                <h3 className="text-[17px] font-bold text-navy mb-1.5">{title as string}</h3>
-                <p className="text-[14px] text-muted m-0">{line as string}</p>
+      {/* Teacher */}
+      <Section id="teacher" title="Your teacher">
+        <div className="max-w-[720px] rounded-xl border border-line bg-white p-6 md:p-7">
+          <div className="text-[20px] font-bold text-navy mb-3">{TEACHER.name}</div>
+          <Ticks items={TEACHER.claims} />
+        </div>
+      </Section>
+
+      {/* Subjects */}
+      <Section id="subjects" tone="mist" title="Subjects" intro="IGCSE, O Level, AS and A Level, Cambridge and Edexcel.">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          {SUBJECTS.map((s) =>
+            isPublished(s.slug) ? (
+              <Link
+                key={s.slug}
+                href={`/${s.slug}`}
+                className="rounded-xl border border-navy bg-white px-4 py-5 text-[16px] font-bold text-navy hover:-translate-y-0.5 transition-transform"
+              >
+                {s.name}
+                <span className="block text-[13px] font-medium text-muted mt-1">See the page</span>
+              </Link>
+            ) : (
+              <div key={s.slug} className="rounded-xl border border-line bg-white px-4 py-5 text-[16px] font-bold text-navy">
+                {s.name}
               </div>
-            );
-          })}
-        </div>
-        <p className="text-[14.5px] text-muted mt-5">Access is free for our students.</p>
-      </Section>
-
-      <Section id="teacher" title="Meet your teacher">
-        <div className="bg-navy rounded-[28px] p-8 md:p-10 text-white max-w-[860px]">
-          <p className="text-white/80 text-[16px] mb-5 max-w-[620px]">
-            Classes are taught by Ms. Fathima, who brings a data-driven approach to every student&apos;s plan.
-          </p>
-          <div className="flex flex-wrap gap-2.5">
-            {["MSc in Big Data Analytics", "BSc in Biotechnology", "7+ years teaching", "3 years in the IT industry"].map((c) => (
-              <span key={c} className="bg-white/10 px-4 py-2 rounded-full text-[13.5px] font-semibold">
-                {c}
-              </span>
-            ))}
-          </div>
+            ),
+          )}
         </div>
       </Section>
 
-      <Section id="location" title="Where classes take place">
-        <p className="text-[16.5px] text-muted max-w-[640px] mb-2">
-          In-person classes are held at {ADDRESS_LINE}, within easy reach of {NEARBY_AREAS.slice(0, -1).join(", ")} and{" "}
-          {NEARBY_AREAS[NEARBY_AREAS.length - 1]}.
-        </p>
-        <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="text-[15.5px] font-semibold text-blue underline">
-          Get directions on Google Maps
-        </a>
-      </Section>
+      <FaqSection />
 
-      <FaqSection items={FAQ_ITEMS.slice(0, 6)} />
-
-      <FinalCta title="Try a class before you decide." text="Your first trial class is free, online or in person. No obligation." />
+      <FinalCta title="Your first class is free." text="Message us on WhatsApp. We reply with times that suit you." pageCode="HOME" />
     </main>
   );
 }
