@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FaqSection, FinalCta, Hero, Section, Steps } from "./Blocks";
 import PriceTable from "./PriceTable";
 import CourseTable from "./CourseTable";
-import WhatsAppButton from "./WhatsAppButton";
+import BookButton from "./BookButton";
 import { FAQ_ITEMS } from "@/content/faq";
 import JsonLd from "./JsonLd";
 import { breadcrumbLd, pageMeta, serviceLd } from "@/lib/seo";
@@ -35,7 +35,7 @@ export default function SubjectPage({ subject }: { subject: Subject }) {
         <p className="text-[18px] text-muted max-w-[520px] mb-7">
           {subject.blurb} Cambridge and Edexcel. In your time zone.
         </p>
-        <WhatsAppButton pageCode={code} label="Message us on WhatsApp" />
+        <BookButton pageCode={code} subject={subject.name} label="Book your free class" />
       </Hero>
 
       <Section id="courses" title={`Which ${subject.name} course?`} intro="We teach the course your child will sit.">
@@ -55,7 +55,7 @@ export default function SubjectPage({ subject }: { subject: Subject }) {
 
       <FaqSection items={FAQ_ITEMS} />
 
-      <FinalCta title={`Try a ${subject.name} class for free.`} text="Message us on WhatsApp. We reply with times that suit you." pageCode={code} />
+      <FinalCta title={`Try a ${subject.name} class for free.`} text="Fill in a short form. We reply on WhatsApp with times that suit you." pageCode={code} subject={subject.name} />
     </main>
   );
 }

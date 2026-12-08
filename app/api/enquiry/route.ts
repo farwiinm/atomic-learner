@@ -79,6 +79,7 @@ export async function POST(req: Request) {
         `Board: ${row.syllabus}`,
         `Grade: ${row.level}`,
         `Subject: ${row.subjects[0]}`,
+        `Came from page: ${row.heard_from ?? "-"}`,
       ].join("\n");
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",

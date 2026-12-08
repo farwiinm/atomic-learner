@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { FaqSection, FinalCta, Section, Steps, Ticks } from "@/components/Blocks";
 import PriceTable from "@/components/PriceTable";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import BookButton from "@/components/BookButton";
 import { TEACHER } from "@/content/site";
 import { SUBJECTS, isPublished } from "@/content/subjects";
 
@@ -29,7 +29,7 @@ export default function Home() {
               Google Meet.
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <WhatsAppButton pageCode="HOME" label="Message us on WhatsApp" />
+              <BookButton pageCode="HOME" label="Book your free class" />
               <span className="text-[15px] font-semibold text-white/90">Classes in your time zone.</span>
             </div>
           </div>
@@ -97,7 +97,7 @@ export default function Home() {
 
       <FaqSection />
 
-      <FinalCta title="Your first class is free." text="Message us on WhatsApp. We reply with times that suit you." pageCode="HOME" />
+      <FinalCta title="Your first class is free." text="Fill in a short form. We reply on WhatsApp with times that suit you." pageCode="HOME" />
     </main>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { FaqSection, FinalCta, Hero, Section, Ticks } from "@/components/Blocks";
 import PriceTable from "@/components/PriceTable";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import BookButton from "@/components/BookButton";
 import { SHOW_PAYMENT_POLICY } from "@/content/flags";
 import { CLASS_LENGTH, FREE_CLASS_LENGTH, PRICES } from "@/content/site";
 import JsonLd from "@/components/JsonLd";
@@ -26,7 +26,7 @@ export default function Fees() {
           Pay per {CLASS_LENGTH} class. The price depends only on the student&apos;s grade, and it is the same for every
           family. No discounts.
         </p>
-        <WhatsAppButton pageCode="FEES" label="Message us on WhatsApp" />
+        <BookButton pageCode="FEES" label="Book your free class" />
       </Hero>
 
       <Section id="free-class" title="The free first class" intro={`${FREE_CLASS_LENGTH}. No card. No obligation.`}>
@@ -84,7 +84,7 @@ export default function Fees() {
 
       <FaqSection />
 
-      <FinalCta title="Your first class is free." text="Message us on WhatsApp. We reply with times that suit you." pageCode="FEES" />
+      <FinalCta title="Your first class is free." text="Fill in a short form. We reply on WhatsApp with times that suit you." pageCode="FEES" />
     </main>
   );
 }

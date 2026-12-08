@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import BookForm from "@/components/BookForm";
 import { pageMeta } from "@/lib/seo";
 
@@ -19,7 +20,9 @@ export default function BookPage() {
       </section>
       <section className="py-10 md:py-14">
         <div className="container-page max-w-[860px]">
-          <BookForm />
+          <Suspense fallback={null}>
+            <BookForm />
+          </Suspense>
         </div>
       </section>
     </main>

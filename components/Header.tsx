@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
-import WhatsAppButton from "./WhatsAppButton";
+import BookButton from "./BookButton";
 import { ChevronDown } from "lucide-react";
 import { MAIN_NAV } from "@/content/site";
 import { publishedSubjects } from "@/content/subjects";
@@ -58,7 +58,7 @@ export default function Header() {
           </nav>
 
           <div className="hidden md:block">
-            <WhatsAppButton pageCode={code} label="WhatsApp us" size="sm" />
+            <BookButton pageCode={code} label="Book a free class" size="sm" />
           </div>
 
           <button
@@ -99,7 +99,7 @@ export default function Header() {
               </Link>
             ))}
             <div className="pt-6">
-              <WhatsAppButton pageCode={code} label="WhatsApp us" full />
+              <BookButton pageCode={code} label="Book a free class" full />
             </div>
           </nav>
         </div>

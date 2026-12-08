@@ -3,7 +3,7 @@ import { FaqSection, FinalCta, Hero, Prose, Section, Ticks } from "./Blocks";
 import CourseTable from "./CourseTable";
 import PriceTable from "./PriceTable";
 import JsonLd from "./JsonLd";
-import WhatsAppButton from "./WhatsAppButton";
+import BookButton from "./BookButton";
 import { breadcrumbLd, serviceLd } from "@/lib/seo";
 import type { FaqItem } from "@/content/faq";
 import { coursesForBoard, type Board } from "@/content/courses";
@@ -40,7 +40,7 @@ export default function BoardPage({ c }: { c: BoardContent }) {
       />
       <Hero eyebrow={c.eyebrow} h1={c.h1} aside={<PriceTable />}>
         <p className="text-[18px] text-muted max-w-[520px] mb-7">{c.intro}</p>
-        <WhatsAppButton pageCode={c.pageCode} label="Message us on WhatsApp" />
+        <BookButton pageCode={c.pageCode} board={c.board} label="Book your free class" />
       </Hero>
 
       <Section id="about" title={c.aboutTitle}>
@@ -91,7 +91,7 @@ export default function BoardPage({ c }: { c: BoardContent }) {
 
       <FaqSection items={c.faqs} title={c.faqTitle} />
 
-      <FinalCta title={c.ctaTitle} text="Message us on WhatsApp. No card, no obligation to continue." pageCode={c.pageCode} />
+      <FinalCta title={c.ctaTitle} text="Fill in a short form. We reply on WhatsApp with class times. No card, no obligation." pageCode={c.pageCode} board={c.board} />
     </main>
   );
 }

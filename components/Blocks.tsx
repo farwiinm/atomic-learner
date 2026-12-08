@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import FaqAccordion from "./FaqAccordion";
 import JsonLd from "./JsonLd";
 import { faqLd } from "@/lib/seo";
-import WhatsAppButton from "./WhatsAppButton";
+import BookButton from "./BookButton";
 import { FAQ_ITEMS, type FaqItem } from "@/content/faq";
 import { FREE_CLASS_LENGTH } from "@/content/site";
 
@@ -77,7 +77,7 @@ export function Prose({ children }: { children: ReactNode }) {
 }
 
 export const STEPS: [string, string][] = [
-  ["Message us", "Tap WhatsApp. Tell us the student's grade, board and subject."],
+  ["Book your free class", "Fill in a short form. It opens WhatsApp with your details ready to send."],
   ["Free first class", `${FREE_CLASS_LENGTH}: a topic check, one real lesson and a few exam-style questions.`],
   ["Get the plan", "A study plan lands within 24 hours of the class."],
   ["Start regular classes", "Live 1:1 on Google Meet, plus a monthly progress report for one parent."],
@@ -108,14 +108,14 @@ export function FaqSection({ items = FAQ_ITEMS, title = "Questions parents ask" 
   );
 }
 
-export function FinalCta({ title, text, pageCode }: { title: string; text: string; pageCode: string }) {
+export function FinalCta({ title, text, pageCode, subject, board }: { title: string; text: string; pageCode: string; subject?: string; board?: string }) {
   return (
     <section className="py-12 md:py-16" data-hide-floating>
       <div className="container-page">
         <div className="bg-navy rounded-xl px-6 md:px-10 py-12 md:py-16 text-center text-white">
           <h2 className="text-[26px] md:text-[36px] font-extrabold mb-3">{title}</h2>
           <p className="text-white/75 text-[16px] max-w-[460px] mx-auto mb-7">{text}</p>
-          <WhatsAppButton pageCode={pageCode} label="WhatsApp us" />
+          <BookButton pageCode={pageCode} subject={subject} board={board} label="Book your free class" />
         </div>
       </div>
     </section>

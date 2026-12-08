@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { trackWhatsAppClick, whatsappUrl } from "@/lib/whatsapp";
 import { SUBJECTS } from "@/content/subjects";
@@ -18,7 +19,14 @@ const field = "w-full rounded-xl border border-line bg-white px-4 py-3 text-[16p
 const label = "block text-[14px] font-semibold text-navy mb-1.5";
 
 export default function BookForm() {
-  const [v, setV] = useState<Values>(EMPTY);
+  const params = useSearchParams();
+  const from = (params.get("from") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 30) || "DIRECT";
+  const pick = (value: string | null, options: string[]) => options.find((o) => o.toLowerCase() === (value || "").toLowerCase()) || "";
+  const [v, setV] = useState<Values>(() => ({
+    ...EMPTY,
+    subject: pick(params.get("subject"), SUBJECT_OPTIONS),
+    board: pick(params.get("board"), BOARDS),
+  }));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setV((p) => ({ ...p, [k]: e.target.value }));
@@ -41,7 +49,7 @@ export default function BookForm() {
       fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...v, page: "BOOK" }),
+        body: JSON.stringify({ ...v, page: from }),
         keepalive: true,
       }).catch(() => {});
     } catch {
@@ -57,11 +65,10 @@ export default function BookForm() {
       `Subject: ${v.subject}`,
       `Email: ${v.email.trim()}`,
       `Contact: ${v.contact.trim()}`,
-      "[WEB-BOOK]",
     ].filter(Boolean);
 
-    trackWhatsAppClick("BOOK");
-    window.location.href = whatsappUrl("BOOK", lines.join("\n"));
+    trackWhatsAppClick(from);
+    window.location.href = whatsappUrl(lines.join("\n"));
   }
 
   const err = (k: string) => (errors[k] ? <p className="text-[13.5px] text-red-700 mt-1 mb-0">{errors[k]}</p> : null);

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import BookButton from "@/components/BookButton";
 import { articleBySlug, articles, readMinutes } from "@/lib/articles";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tandemlearner.com").replace(
@@ -126,7 +126,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               Live one-to-one online classes. Your first class is free.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <WhatsAppButton pageCode="RESOURCES" label="WhatsApp us" />
+              <BookButton pageCode="RESOURCES" label="Book a free class" />
               <Link
                 href={a.cta.href}
                 className="rounded-xl border border-white/30 px-6 py-3 text-base font-semibold text-white"

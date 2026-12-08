@@ -19,7 +19,7 @@ export default function TutorsPage() {
         <p className="text-[18px] text-muted max-w-[560px] mb-7">
           We are building a team of careful, reliable tutors for live one-to-one online classes. {TUTOR_PAY_LINE}
         </p>
-        <WhatsAppButton pageCode="TUTOR" label="Message us to apply" />
+        <WhatsAppButton pageCode="TUTOR" message="Hi, I'd like to apply to teach." label="Message us to apply" />
       </Hero>
       <Section id="hiring" title="How we hire" intro="Seven steps. We do not skip any.">
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 m-0 p-0 list-none">

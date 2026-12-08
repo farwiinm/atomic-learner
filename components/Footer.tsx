@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import PageWhatsAppButton from "./PageWhatsAppButton";
+import PageBookButton from "./PageBookButton";
 import { EMAIL, FOOTER_LINE, MAIN_NAV, WHATSAPP_DISPLAY } from "@/content/site";
 import { publishedSubjects } from "@/content/subjects";
 
@@ -29,7 +29,7 @@ export default function Footer() {
             <li className="text-white/80">WhatsApp {WHATSAPP_DISPLAY}</li>
           </ul>
           <div className="mt-4">
-            <PageWhatsAppButton label="WhatsApp us" size="sm" />
+            <PageBookButton label="Book a free class" size="sm" />
           </div>
         </div>
         <div>
