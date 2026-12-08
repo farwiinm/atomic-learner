@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Check, MessageCircle } from "lucide-react";
-import { trackEnquiry, trackWhatsAppClick, whatsappUrl } from "@/lib/whatsapp";
+import { trackBookingLinkClick, trackEnquiry, trackWhatsAppClick, whatsappUrl } from "@/lib/whatsapp";
 import { SUBJECTS } from "@/content/subjects";
-import { EMAIL, REPLY_TIME } from "@/content/site";
+import { BOOKING_URL, EMAIL, REPLY_TIME } from "@/content/site";
 
 const BOARDS = ["Cambridge", "Edexcel", "Not sure yet"];
 const GRADES = ["Grade 10", "Grade 11", "Grade 12", "Grade 13"];
@@ -136,6 +136,19 @@ export default function BookForm() {
           {v.topic.trim() && <li><span className="font-semibold text-navy">Topic:</span> {v.topic.trim()}</li>}
           <li><span className="font-semibold text-navy">Board and grade:</span> {v.board}, {v.grade}</li>
         </ul>
+        <p className="mb-5 max-w-[560px] text-[15px] text-ink">
+          Prefer to pick a time yourself?{" "}
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackBookingLinkClick(from)}
+            className="font-semibold text-navy underline underline-offset-2"
+          >
+            Book here
+          </a>
+          . Times show in your own time zone.
+        </p>
         {done.channel === "whatsapp" && (
           <>
             <p className="mb-3 max-w-[560px] text-[15px] text-muted">

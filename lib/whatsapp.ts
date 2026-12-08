@@ -45,6 +45,11 @@ export function trackEnquiry(pageCode: string, replyBy: "whatsapp" | "email"): v
   send("generate_lead", { page_code: pageCode, reply_by: replyBy });
 }
 
+/** A visitor tapped "Book here" on the confirmation page to pick a class time themselves. */
+export function trackBookingLinkClick(pageCode: string): void {
+  send("booking_link_click", { page_code: pageCode });
+}
+
 /** A visitor tapped the optional "Message us on WhatsApp now" button after sending the form. */
 export function trackWhatsAppClick(pageCode: string): void {
   send("whatsapp_click", { page_code: pageCode });
