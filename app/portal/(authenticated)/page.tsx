@@ -79,7 +79,7 @@ export default async function PortalDashboardPage() {
                     <span
                       className={`inline-block px-2.5 py-1 rounded-full text-[12px] font-semibold ${
                         a.is_published
-                          ? "bg-teal-soft text-teal"
+                          ? "bg-teal-soft text-teal-deep"
                           : "bg-amber-soft text-amber"
                       }`}
                     >

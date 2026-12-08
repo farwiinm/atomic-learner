@@ -1,6 +1,8 @@
+import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 
-export const metadata = { title: "Cancellation & Rescheduling Policy | Tandem Learner" };
+// TODO(founder): Phase 3. Rewrite this page.
+export const metadata = pageMeta({ title: "Cancellation & Rescheduling Policy | Tandem Learner", description: "How to cancel or reschedule a Tandem Learner class.", path: "/cancellation-policy", noindex: true }); // TODO(founder): set noindex to false after the Phase 3 rewrite
 
 export default function CancellationPolicyPage() {
   return (

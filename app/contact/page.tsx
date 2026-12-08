@@ -1,50 +1,30 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/PageHero";
-import { Button } from "@/components/Button";
-import { ADDRESS_LINE, EMAIL, MAPS_LINK, PHONE_DISPLAY, PHONE_HREF, SITE_URL, WHATSAPP_HREF } from "@/lib/site";
+import { Hero } from "@/components/Blocks";
+import BookButton from "@/components/BookButton";
+import { EMAIL, WHATSAPP_DISPLAY } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Contact | Tandem Learner" },
-  description: "Contact Tandem Learner by WhatsApp, phone or email, or visit us in Kalubowila, Colombo.",
-  alternates: { canonical: `${SITE_URL}/contact` },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contact | Tandem Learner",
+  description: "Contact Tandem Learner on WhatsApp or by email.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <main>
-      <PageHero
-        title="Contact"
-        description="The quickest way to start is to book a free trial class. For general questions, reach us any of these ways."
-      />
-      <section className="py-16 md:py-20">
-        <div className="container-page max-w-[560px] space-y-6">
-          <div className="bg-card border border-line rounded-[20px] p-6 space-y-3 text-[15.5px] text-ink">
-            {WHATSAPP_HREF && (
-              <p className="m-0">
-                WhatsApp: <a href={WHATSAPP_HREF} className="underline text-navy">{PHONE_DISPLAY}</a>
-              </p>
-            )}
-            {PHONE_HREF && (
-              <p className="m-0">
-                Call: <a href={PHONE_HREF} className="underline text-navy">{PHONE_DISPLAY}</a>
-              </p>
-            )}
-            <p className="m-0">
-              Email: <a href={`mailto:${EMAIL}`} className="underline text-navy">{EMAIL}</a>
-            </p>
-            <p className="m-0">
-              Address: {ADDRESS_LINE} (
-              <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="underline text-navy">
-                directions
-              </a>
-              )
-            </p>
-          </div>
-          <Button href="/book-free-trial" full>
-            Book free trial
-          </Button>
-        </div>
-      </section>
+      <Hero eyebrow="Contact" h1="Get in touch">
+        <p className="text-[18px] text-muted max-w-[520px] mb-7">The quickest way to start is the free class form. We reply by WhatsApp or email with a link to pick a time.</p>
+        <BookButton pageCode="CONTACT" label="Book your free class" />
+        <p className="text-[15.5px] text-ink mt-6 mb-0">
+          WhatsApp {WHATSAPP_DISPLAY}
+          <br />
+          Email{" "}
+          <a href={`mailto:${EMAIL}`} className="underline text-navy">
+            {EMAIL}
+          </a>
+        </p>
+      </Hero>
     </main>
   );
 }

@@ -1,9 +1,13 @@
 import type { ReactNode } from "react";
-import { CheckCircle2 } from "lucide-react";
-import { Button } from "./Button";
+import { Check } from "lucide-react";
 import FaqAccordion from "./FaqAccordion";
-import type { FaqItem } from "@/lib/faq";
+import JsonLd from "./JsonLd";
+import { faqLd } from "@/lib/seo";
+import BookButton from "./BookButton";
+import { FAQ_ITEMS, type FaqItem } from "@/content/faq";
+import { FREE_CLASS_LENGTH } from "@/content/site";
 
+/** Light page hero (inner pages). The Home page has its own navy hero. */
 export function Hero({
   eyebrow,
   h1,
@@ -16,14 +20,11 @@ export function Hero({
   aside?: ReactNode;
 }) {
   return (
-    <section className="pt-12 pb-12 md:pt-20 md:pb-16 overflow-hidden">
+    <section className="bg-mist pt-12 pb-12 md:pt-20 md:pb-16">
       <div className={`container-page grid gap-10 md:gap-14 items-center ${aside ? "md:grid-cols-[1.1fr_0.9fr]" : ""}`}>
         <div>
-          <div className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-blue mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-teal" />
-            {eyebrow}
-          </div>
-          <h1 className="text-[30px] md:text-[46px] font-extrabold leading-[1.1] text-navy mb-5">{h1}</h1>
+          <div className="text-[13.5px] font-semibold text-navy/70 mb-3">{eyebrow}</div>
+          <h1 className="text-[32px] md:text-[46px] font-extrabold leading-[1.1] text-navy mb-5">{h1}</h1>
           {children}
         </div>
         {aside}
@@ -36,19 +37,20 @@ export function Section({
   id,
   title,
   intro,
+  tone = "white",
   children,
 }: {
   id?: string;
   title: string;
   intro?: string;
+  tone?: "white" | "mist";
   children?: ReactNode;
 }) {
   return (
-    <section id={id} className="py-12 md:py-16 scroll-mt-20">
+    <section id={id} className={`py-12 md:py-16 scroll-mt-20 ${tone === "mist" ? "bg-mist" : ""}`}>
       <div className="container-page">
-        <h2 className="text-[24px] md:text-[34px] font-extrabold text-navy leading-tight mb-3 max-w-[720px]">{title}</h2>
-        {intro && <p className="text-[16.5px] text-muted mb-8 max-w-[680px]">{intro}</p>}
-        {!intro && <div className="mb-6" />}
+        <h2 className="text-[26px] md:text-[34px] font-extrabold text-navy leading-tight mb-3 max-w-[720px]">{title}</h2>
+        {intro ? <p className="text-[16.5px] text-muted mb-8 max-w-[680px]">{intro}</p> : <div className="mb-6" />}
         {children}
       </div>
     </section>
@@ -57,10 +59,12 @@ export function Section({
 
 export function Ticks({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-3 m-0 p-0 list-none">
       {items.map((t) => (
-        <li key={t} className="flex gap-2.5 items-start text-[15.5px] text-ink">
-          <CheckCircle2 size={19} className="text-teal shrink-0 mt-0.5" />
+        <li key={t} className="flex gap-3 items-start text-[15.5px] text-ink">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-navy">
+            <Check size={13} strokeWidth={3} className="text-teal" aria-hidden="true" />
+          </span>
           <span>{t}</span>
         </li>
       ))}
@@ -73,44 +77,45 @@ export function Prose({ children }: { children: ReactNode }) {
 }
 
 export const STEPS: [string, string][] = [
-  ["Fill in the form", "Tell us the subject, grade and class type, then book a trial time."],
-  ["Attend the free trial class", "Meet the teacher and try a real lesson, online or in person."],
-  ["Take a short diagnostic", "See where your child stands and agree a class plan."],
-  ["Start regular classes", "Learn one to one, with a monthly progress report for a parent."],
+  ["Book your free class", "Fill in a short form. Choose WhatsApp or email, and we send a link to pick your time."],
+  ["Free first class", `${FREE_CLASS_LENGTH}: a topic check, one real lesson and a few exam-style questions.`],
+  ["Get the plan", "A study plan lands within 24 hours of the class."],
+  ["Start regular classes", "Live 1:1 on Google Meet, plus a monthly progress report for one parent."],
 ];
 
 export function Steps() {
   return (
-    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 m-0 p-0 list-none">
       {STEPS.map(([title, line], i) => (
-        <li key={title} className="bg-card border border-line rounded-[18px] p-5">
-          <div className="text-[13px] font-bold text-teal mb-2">Step {i + 1}</div>
-          <h3 className="text-[16.5px] font-bold text-navy mb-1.5">{title}</h3>
-          <p className="text-[14px] text-muted m-0">{line}</p>
+        <li key={title} className="bg-white border border-line rounded-xl p-5">
+          <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-navy text-[14px] font-bold text-teal">
+            {i + 1}
+          </div>
+          <h3 className="text-[17px] font-bold text-navy mb-1.5">{title}</h3>
+          <p className="text-[14.5px] text-muted m-0">{line}</p>
         </li>
       ))}
     </ol>
   );
 }
 
-export function FaqSection({ items, title = "Questions parents ask" }: { items: FaqItem[]; title?: string }) {
+export function FaqSection({ items = FAQ_ITEMS, title = "Questions parents ask" }: { items?: FaqItem[]; title?: string }) {
   return (
     <Section id="faq" title={title}>
+      <JsonLd data={faqLd(items)} />
       <FaqAccordion items={items} />
     </Section>
   );
 }
 
-export function FinalCta({ title, text }: { title: string; text: string }) {
+export function FinalCta({ title, text, pageCode, subject, board }: { title: string; text: string; pageCode: string; subject?: string; board?: string }) {
   return (
-    <section className="py-12 md:py-16">
+    <section className="py-12 md:py-16" data-hide-floating>
       <div className="container-page">
-        <div className="bg-gradient-to-br from-navy to-[#152C52] rounded-[28px] px-8 md:px-10 py-14 md:py-16 text-center text-white">
+        <div className="bg-navy rounded-xl px-6 md:px-10 py-12 md:py-16 text-center text-white">
           <h2 className="text-[26px] md:text-[36px] font-extrabold mb-3">{title}</h2>
-          <p className="text-white/70 text-[16px] max-w-[460px] mx-auto mb-7">{text}</p>
-          <Button href="/book-free-trial" variant="inverse">
-            Book free trial
-          </Button>
+          <p className="text-white/75 text-[16px] max-w-[460px] mx-auto mb-7">{text}</p>
+          <BookButton pageCode={pageCode} subject={subject} board={board} label="Book your free class" />
         </div>
       </div>
     </section>

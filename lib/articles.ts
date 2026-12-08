@@ -202,7 +202,7 @@ export const articles: Article[] = [
     slug: "how-to-choose-a-tutor-and-signs-your-child-needs-one",
     title: "Does Your Child Need a Tutor? Signs to Look For and How to Choose",
     description:
-      "Not every struggling student needs a tutor, and not every tutor is the right fit. A practical guide for Sri Lankan parents on when to hire help and which questions to ask first.",
+      "Not every struggling student needs a tutor, and not every tutor is the right fit. A practical guide for parents on when to hire help and which questions to ask first.",
     category: "Choosing a tutor",
     published: "2026-10-09",
     cta: { href: "/fees", label: "See fees" },
@@ -256,57 +256,7 @@ export const articles: Article[] = [
         h: "Why a diagnostic first matters",
         p: [
           "A tutor who starts teaching straight away is guessing where the problem is. A short diagnostic at the start, followed by a plan, means every later session is spent on the right topics. It also gives you something concrete to check progress against.",
-          "At Tandem Learner every student begins this way, and every parent receives a monthly update. If you are comparing options, ask each tutor to explain how they would do the same.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "online-vs-in-person-tuition",
-    title: "Online or In-Person Tuition: Which Works Better for O/L and A/L?",
-    description:
-      "An honest comparison of online and in-person one to one tuition for O/L and A/L students, including who each format suits best and how to decide.",
-    category: "Choosing a tutor",
-    published: "2026-10-09",
-    cta: { href: "/book-free-trial", label: "Book a free trial class" },
-    intro:
-      "Parents often ask which is better. The honest answer is that it depends on the student. Both formats work well when the teaching is good and the student is engaged. Here is how to decide.",
-    sections: [
-      {
-        h: "Where online classes work well",
-        ul: [
-          "No travel time, which is a large saving in Colombo traffic",
-          "Easy to keep a regular weekly slot, even during exam season",
-          "The only option if you live outside Sri Lanka",
-          "Lessons can be recorded or written up on a shared screen, so notes are easy to keep",
-          "A wider choice of tutors, not limited to your area",
-        ],
-      },
-      {
-        h: "Where in-person classes work well",
-        ul: [
-          "Fewer distractions, which helps students who drift on a screen",
-          "Easier to see the student's rough work and step in early",
-          "Better for younger students or those who find it hard to concentrate online",
-          "A natural break from devices, which many families value",
-        ],
-      },
-      {
-        h: "What matters more than the format",
-        p: [
-          "A well-planned online lesson beats a poorly planned in-person one, and the reverse is also true. The things that really decide results are the same in both: a clear plan, work set between sessions, mistakes reviewed, and a teacher who explains until the student understands.",
-        ],
-      },
-      {
-        h: "How to decide",
-        ul: [
-          "Does your child focus well on a screen? If yes, online is fine.",
-          "Is travel a barrier? If yes, online saves time every week.",
-          "Does your child need close supervision to stay on task? In person may suit better.",
-          "Are you outside Sri Lanka? Online is the practical choice.",
-        ],
-        p: [
-          "At Tandem Learner you can choose by fit. Online sessions run for 1.5 hours and in-person sessions in Kalubowila run for 2 hours. Many students try one format and switch to the other around exam time, and that is perfectly fine.",
+          "At Tandem Learner every student starts with a free first class that checks where they stand, gets a study plan within 24 hours, and one parent receives a monthly progress report. If you are comparing options, ask each tutor to explain how they would do the same.",
         ],
       },
     ],
@@ -318,7 +268,7 @@ export const articles: Article[] = [
       "A practical weekly revision structure for Cambridge and Edexcel A/L sciences, built on active recall, spaced practice and topical questions rather than rereading notes.",
     category: "Sciences",
     published: "2026-10-09",
-    cta: { href: "/edexcel-tuition-colombo", label: "Edexcel (London) classes" },
+    cta: { href: "/edexcel-london", label: "Edexcel (London) classes" },
     intro:
       "A/L Science students often spend long hours rereading notes and highlighting, then feel surprised when the exam asks something unfamiliar. Rereading feels productive because the page looks familiar, but familiarity is not the same as being able to recall and apply an idea. A better plan trains the exact skill the exam tests.",
     sections: [
@@ -376,7 +326,7 @@ export const articles: Article[] = [
       "Many ICT marks are lost through how answers are written, not what the student knows. Learn how to read command words, match answers to marks and apply concepts to scenarios.",
     category: "ICT",
     published: "2026-10-09",
-    cta: { href: "/cambridge-tuition-colombo", label: "Cambridge classes" },
+    cta: { href: "/cambridge", label: "Cambridge classes" },
     intro:
       "Ask a student what they know about networks or databases and they often explain it well. Then the exam question arrives and the marks do not follow. Usually the issue is the way the answer is built, not a lack of knowledge. The skills below are simple and can be practised.",
     sections: [

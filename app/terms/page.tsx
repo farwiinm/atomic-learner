@@ -1,6 +1,8 @@
+import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 
-export const metadata = { title: "Terms | Tandem Learner" };
+// TODO(founder): Phase 3. Rewrite this page.
+export const metadata = pageMeta({ title: "Terms | Tandem Learner", description: "Terms of Tandem Learner's online tutoring.", path: "/terms", noindex: true }); // TODO(founder): set noindex to false after the Phase 3 rewrite
 
 export default function TermsPage() {
   return (

@@ -14,11 +14,9 @@ function send(name: string, params: Record<string, unknown>) {
 }
 
 /**
- * Loads Google Analytics 4 and Vercel Analytics. Events:
- *  - cta_click       any link to /book-free-trial
- *  - contact_click   tel:, mailto: and WhatsApp links
- *  - form_submitted  conversion 1 (sent from the thank-you page)
- *  - trial_booked    conversion 2 (a booking finished inside the Calendly embed)
+ * Loads Google Analytics 4 and Vercel Analytics.
+ * Extra events: whatsapp_click (sent by the WhatsApp buttons, with the page code),
+ * contact_click for mailto links.
  */
 export default function Analytics() {
   useEffect(() => {
@@ -26,36 +24,12 @@ export default function Analytics() {
       const a = (e.target as Element | null)?.closest?.("a");
       if (!a) return;
       const href = a.getAttribute("href") || "";
-      const base = {
-        link_text: (a.textContent || "").trim().slice(0, 60),
-        link_url: href,
-        page_path: window.location.pathname,
-      };
-      if (href.startsWith("tel:") || href.startsWith("mailto:") || href.includes("wa.me")) {
-        send("contact_click", base);
-      } else if (href.startsWith("/book-free-trial")) {
-        send("cta_click", base);
+      if (href.startsWith("mailto:")) {
+        send("contact_click", { link_url: href, page_path: window.location.pathname });
       }
     }
-
-    function onMessage(e: MessageEvent) {
-      const data = e.data as { event?: string } | null;
-      if (data && typeof data === "object" && data.event === "calendly.event_scheduled") {
-        try {
-          sessionStorage.setItem("al_trial_booked", "1");
-        } catch {
-          /* ignore */
-        }
-        send("trial_booked", { method: "calendly_embed", page_path: window.location.pathname });
-      }
-    }
-
     document.addEventListener("click", onClick);
-    window.addEventListener("message", onMessage);
-    return () => {
-      document.removeEventListener("click", onClick);
-      window.removeEventListener("message", onMessage);
-    };
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
   return (

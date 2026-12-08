@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BookButton from "@/components/BookButton";
 import { articleBySlug, articles, readMinutes } from "@/lib/articles";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tandemlearner.com").replace(
@@ -33,7 +34,11 @@ export async function generateMetadata({
       url,
       type: "article",
       publishedTime: a.published,
+      siteName: "Tandem Learner",
+      locale: "en",
+      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     },
+    twitter: { card: "summary_large_image", title: a.title, description: a.description, images: ["/twitter-image"] },
   };
 }
 
@@ -68,29 +73,29 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   };
 
   return (
-    <main className="bg-[#F7F8FA]">
+    <main className="bg-[#FFFFFF]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify([articleLd, crumbLd]) }}
       />
 
       <article className="mx-auto max-w-3xl px-5 pb-12 pt-28 md:pt-36">
-        <Link href="/resources" className="text-sm font-semibold text-[#3E63DD]">
+        <Link href="/resources" className="text-sm font-semibold text-[#0B1E3C]">
           Study guides
         </Link>
-        <p className="mt-4 text-sm font-semibold text-[#12A594]">{a.category}</p>
-        <h1 className="mt-2 text-3xl font-semibold leading-tight text-[#0B1F3A] md:text-4xl">
+        <p className="mt-4 text-sm font-semibold text-[#0B7A75]">{a.category}</p>
+        <h1 className="mt-2 text-3xl font-semibold leading-tight text-[#0B1E3C] md:text-4xl">
           {a.title}
         </h1>
         <p className="mt-4 text-sm text-[#5B6472]">
-          Written by Ms. Fathima, Lead Teacher at Tandem Learner &middot; {readMinutes(a)} min read
+          Written by Ms. Fathima, Tandem Learner &middot; {readMinutes(a)} min read
         </p>
 
         <p className="mt-8 text-lg leading-relaxed text-[#14181F]">{a.intro}</p>
 
         {a.sections.map((s) => (
           <section key={s.h} className="mt-10">
-            <h2 className="text-2xl font-semibold leading-snug text-[#0B1F3A]">{s.h}</h2>
+            <h2 className="text-2xl font-semibold leading-snug text-[#0B1E3C]">{s.h}</h2>
             {s.p?.map((para) => (
               <p key={para.slice(0, 30)} className="mt-4 text-lg leading-relaxed text-[#14181F]">
                 {para}
@@ -103,7 +108,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                     key={li.slice(0, 30)}
                     className="relative pl-6 text-lg leading-relaxed text-[#14181F]"
                   >
-                    <span className="absolute left-0 top-[13px] h-2 w-2 rounded-full bg-[#12A594]" />
+                    <span className="absolute left-0 top-[13px] h-2 w-2 rounded-full bg-[#0B7A75]" />
                     {li}
                   </li>
                 ))}
@@ -113,20 +118,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         ))}
 
         {a.cta ? (
-          <div className="mt-12 rounded-2xl bg-[#0B1F3A] p-8">
+          <div className="mt-12 rounded-2xl bg-[#0B1E3C] p-8">
             <h2 className="text-xl font-semibold text-white">
               Want a plan built around your child?
             </h2>
             <p className="mt-2 text-base text-[#B7C4DE]">
-              One to one classes, online or in person, with a free trial class first.
+              Live one-to-one online classes. Your first class is free.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href="/book-free-trial"
-                className="rounded-xl bg-[#E8A33D] px-6 py-3 text-base font-semibold text-[#412402]"
-              >
-                Book free trial
-              </Link>
+              <BookButton pageCode="RESOURCES" label="Book a free class" />
               <Link
                 href={a.cta.href}
                 className="rounded-xl border border-white/30 px-6 py-3 text-base font-semibold text-white"
@@ -138,13 +138,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         ) : null}
 
         <div className="mt-14">
-          <h2 className="text-lg font-semibold text-[#0B1F3A]">More guides</h2>
+          <h2 className="text-lg font-semibold text-[#0B1E3C]">More guides</h2>
           <ul className="mt-4 space-y-3">
             {more.map((m) => (
               <li key={m.slug}>
                 <Link
                   href={`/resources/${m.slug}`}
-                  className="text-base font-medium text-[#0B1F3A] underline-offset-4 hover:underline"
+                  className="text-base font-medium text-[#0B1E3C] underline-offset-4 hover:underline"
                 >
                   {m.title}
                 </Link>

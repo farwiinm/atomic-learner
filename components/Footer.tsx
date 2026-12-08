@@ -1,55 +1,61 @@
 import Link from "next/link";
-import { ADDRESS_LINE, EMAIL, MAPS_LINK, PHONE_DISPLAY, PHONE_HREF, SITE_PAGES, WHATSAPP_HREF } from "@/lib/site";
+import Logo from "./Logo";
+import PageBookButton from "./PageBookButton";
+import { EMAIL, FOOTER_LINE, MAIN_NAV, WHATSAPP_DISPLAY } from "@/content/site";
+import { publishedSubjects } from "@/content/subjects";
+
+const LINKS = [...publishedSubjects().map((s) => ({ href: `/${s.slug}`, label: s.name })), ...MAIN_NAV];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-bg pb-28 md:pb-0">
+    <footer className="bg-navy text-white" data-hide-floating>
       <div className="container-page grid gap-10 py-12 md:grid-cols-3">
         <div>
-          <div className="text-[18px] font-bold text-navy mb-2">Tandem Learner</div>
-          <p className="text-[14.5px] text-muted max-w-[300px] m-0">
-            One-to-one Cambridge and Edexcel (London) classes for Grades 10 to 13, in English.
+          <Link href="/" aria-label="Tandem Learner home">
+            <Logo dark />
+          </Link>
+          <p className="text-[14.5px] text-white/70 max-w-[300px] mt-3 mb-0">
+            Live one-to-one online tutoring for Cambridge and Edexcel students.
           </p>
         </div>
         <div>
-          <div className="text-[13px] font-bold uppercase tracking-wide text-muted mb-3">Visit and contact</div>
-          <p className="text-[14.5px] text-navy m-0 mb-2">{ADDRESS_LINE}</p>
-          <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="text-[14.5px] underline text-navy">
-            Get directions
-          </a>
-          <div className="mt-3 space-y-1 text-[14.5px]">
-            {PHONE_HREF && (
-              <div>
-                <a href={PHONE_HREF} className="text-navy underline">{PHONE_DISPLAY}</a>
-              </div>
-            )}
-            <div>
-              <a href={`mailto:${EMAIL}`} className="text-navy underline">{EMAIL}</a>
-            </div>
-            {WHATSAPP_HREF && (
-              <div>
-                <a href={WHATSAPP_HREF} className="text-navy underline">WhatsApp</a>
-              </div>
-            )}
+          <div className="text-[13px] font-bold uppercase tracking-wide text-white/60 mb-3">Contact</div>
+          <ul className="space-y-1.5 text-[14.5px] m-0 p-0 list-none">
+            <li>
+              <a href={`mailto:${EMAIL}`} className="underline underline-offset-2">
+                {EMAIL}
+              </a>
+            </li>
+            <li className="text-white/80">WhatsApp {WHATSAPP_DISPLAY}</li>
+          </ul>
+          <div className="mt-4">
+            <PageBookButton label="Book a free class" size="sm" />
           </div>
         </div>
         <div>
-          <div className="text-[13px] font-bold uppercase tracking-wide text-muted mb-3">Pages</div>
+          <div className="text-[13px] font-bold uppercase tracking-wide text-white/60 mb-3">Pages</div>
           <ul className="space-y-2 text-[14.5px] m-0 p-0 list-none">
-            {SITE_PAGES.map((p) => (
+            {LINKS.map((p) => (
               <li key={p.href}>
-                <Link href={p.href} className="text-navy hover:underline">{p.label}</Link>
+                <Link href={p.href} className="hover:underline">{p.label}</Link>
               </li>
             ))}
-            <li><Link href="/book-free-trial" className="text-navy hover:underline">Book a free trial</Link></li>
-            <li><Link href="/privacy" className="text-muted hover:underline">Privacy</Link></li>
-            <li><Link href="/terms" className="text-muted hover:underline">Terms</Link></li>
-            <li><Link href="/cancellation-policy" className="text-muted hover:underline">Cancellation policy</Link></li>
+            <li><Link href="/book-free-trial" className="hover:underline">Book a free class</Link></li>
+            <li><Link href="/contact" className="hover:underline">Contact</Link></li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-line py-5 text-center text-[13px] text-muted">
-        &copy; {new Date().getFullYear()} Tandem Learner
+      <div className="border-t border-white/15 py-5">
+        <div className="container-page flex flex-col gap-2 md:flex-row md:items-center md:justify-between text-[13px] text-white/65">
+          <span>
+            &copy; {new Date().getFullYear()} Tandem Learner. {FOOTER_LINE}
+          </span>
+          <span className="flex gap-4">
+            <Link href="/privacy" className="hover:underline">Privacy</Link>
+            <Link href="/terms" className="hover:underline">Terms</Link>
+            <Link href="/cancellation-policy" className="hover:underline">Cancellation policy</Link>
+          </span>
+        </div>
       </div>
     </footer>
   );
