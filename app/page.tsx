@@ -97,7 +97,7 @@ export default function Home() {
 
       <FaqSection />
 
-      <FinalCta title="Your first class is free." text="Fill in a short form. We reply on WhatsApp with times that suit you." pageCode="HOME" />
+      <FinalCta title="Your first class is free." text="Fill in a short form. We reply by WhatsApp or email with a link to pick a time." pageCode="HOME" />
     </main>
   );
 }

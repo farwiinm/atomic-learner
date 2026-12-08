@@ -16,6 +16,9 @@ export const EMAIL = "hello@tandemlearner.com";
 /* ---- Prices: USD, per 1.5-hour class. The same for every family. No discounts. ---- */
 export const CLASS_LENGTH = "1.5-hour";
 export const FREE_CLASS_LENGTH = "1 hour";
+
+/** Reply promise shown on the Book form confirmation. Change it here only. */
+export const REPLY_TIME = "within 24 hours";
 export const PRICES = [
   { id: "g10-11", grades: "Grade 10 and 11", exams: "IGCSE, O Level", usd: 16 },
   { id: "g12-13", grades: "Grade 12 and 13", exams: "AS and A Level, IAL", usd: 20 },

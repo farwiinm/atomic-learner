@@ -77,7 +77,7 @@ export function Prose({ children }: { children: ReactNode }) {
 }
 
 export const STEPS: [string, string][] = [
-  ["Book your free class", "Fill in a short form. It opens WhatsApp with your details ready to send."],
+  ["Book your free class", "Fill in a short form. Choose WhatsApp or email, and we send a link to pick your time."],
   ["Free first class", `${FREE_CLASS_LENGTH}: a topic check, one real lesson and a few exam-style questions.`],
   ["Get the plan", "A study plan lands within 24 hours of the class."],
   ["Start regular classes", "Live 1:1 on Google Meet, plus a monthly progress report for one parent."],

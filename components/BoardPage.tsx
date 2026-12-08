@@ -91,7 +91,7 @@ export default function BoardPage({ c }: { c: BoardContent }) {
 
       <FaqSection items={c.faqs} title={c.faqTitle} />
 
-      <FinalCta title={c.ctaTitle} text="Fill in a short form. We reply on WhatsApp with class times. No card, no obligation." pageCode={c.pageCode} board={c.board} />
+      <FinalCta title={c.ctaTitle} text="Fill in a short form. We reply by WhatsApp or email with a link to pick a time. No card, no obligation." pageCode={c.pageCode} board={c.board} />
     </main>
   );
 }

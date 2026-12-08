@@ -55,7 +55,7 @@ export default function SubjectPage({ subject }: { subject: Subject }) {
 
       <FaqSection items={FAQ_ITEMS} />
 
-      <FinalCta title={`Try a ${subject.name} class for free.`} text="Fill in a short form. We reply on WhatsApp with times that suit you." pageCode={code} subject={subject.name} />
+      <FinalCta title={`Try a ${subject.name} class for free.`} text="Fill in a short form. We reply by WhatsApp or email with a link to pick a time." pageCode={code} subject={subject.name} />
     </main>
   );
 }

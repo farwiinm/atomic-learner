@@ -40,7 +40,12 @@ export function trackCtaClick(pageCode: string): void {
   send("cta_click", { page_code: pageCode });
 }
 
-/** A visitor sent the Book form, which opens WhatsApp. Counts as the real enquiry. */
+/** A visitor sent the Book form and it saved. This is the real enquiry (GA4 "generate_lead"). */
+export function trackEnquiry(pageCode: string, replyBy: "whatsapp" | "email"): void {
+  send("generate_lead", { page_code: pageCode, reply_by: replyBy });
+}
+
+/** A visitor tapped the optional "Message us on WhatsApp now" button after sending the form. */
 export function trackWhatsAppClick(pageCode: string): void {
   send("whatsapp_click", { page_code: pageCode });
 }
