@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { notifyEmail, resendKey, supabaseKey, supabaseUrl } from "@/lib/env";
 
 /**
  * Runs once a day (see vercel.json) so the free Supabase project is never idle for a week and paused.
@@ -9,10 +10,12 @@ import { createClient } from "@supabase/supabase-js";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = supabaseUrl();
+  const key = supabaseKey();
   const report = {
-    keysPresent: { supabaseUrl: !!url, supabaseKey: !!key, resendKey: !!process.env.RESEND_API_KEY, notifyEmail: !!process.env.ENQUIRY_NOTIFY_EMAIL },
+    keysPresent: { supabaseUrl: !!url, supabaseKey: !!key, resendKey: !!resendKey(), notifyEmail: !!notifyEmail() },
+    // Names only, never values: shows which settings this deployment can see.
+    settingNamesSeen: Object.keys(process.env).filter((k) => /SUPABASE|RESEND|ENQUIRY|GA_ID|SITE_URL|VERCEL_ENV/.test(k)).sort(),
     supabase: { reachable: false, error: null as string | null },
   };
   if (url && key) {

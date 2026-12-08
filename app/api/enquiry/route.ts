@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { notifyEmail, resendKey, supabaseKey, supabaseUrl } from "@/lib/env";
 
 /**
  * Saves a Book page enquiry in the background (Supabase and an email copy).
@@ -48,8 +49,8 @@ export async function POST(req: Request) {
   if (!valid) return NextResponse.json({ ok: false }, { status: 400 });
 
   let dbStatus = "NOT SAVED: Supabase keys are missing on the server";
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = supabaseUrl();
+  const key = supabaseKey();
   if (url && key) {
     try {
       const supabase = createClient(url, key, { auth: { persistSession: false } });
@@ -64,9 +65,9 @@ export async function POST(req: Request) {
     }
   }
 
-  const resendKey = process.env.RESEND_API_KEY;
-  const notifyTo = process.env.ENQUIRY_NOTIFY_EMAIL;
-  if (resendKey && notifyTo) {
+  const resendApiKey = resendKey();
+  const notifyTo = notifyEmail();
+  if (resendApiKey && notifyTo) {
     try {
       const text = [
         "New website enquiry (also sent to WhatsApp)",
@@ -83,7 +84,7 @@ export async function POST(req: Request) {
       ].join("\n");
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
-        headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+        headers: { Authorization: `Bearer ${resendApiKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
           from: process.env.RESEND_FROM || "Tandem Learner <onboarding@resend.dev>",
           to: [notifyTo],
