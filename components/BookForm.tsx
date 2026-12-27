@@ -6,7 +6,7 @@ import { Check, MessageCircle } from "lucide-react";
 import { getUtm } from "@/lib/utm";
 import { trackBookingLinkClick, trackEnquiry, trackWhatsAppClick, whatsappUrl } from "@/lib/whatsapp";
 import { SUBJECTS } from "@/content/subjects";
-import { BOOKING_URL, EMAIL, REPLY_TIME } from "@/content/site";
+import { BOOKING_URL, EMAIL, REPLY_TIME, WHATSAPP_DISPLAY } from "@/content/site";
 
 const BOARDS = ["Cambridge", "Edexcel", "Not sure yet"];
 const GRADES = ["Grade 10", "Grade 11", "Grade 12", "Grade 13"];
@@ -121,7 +121,8 @@ export default function BookForm() {
   const err = (k: string) => (errors[k] ? <p className="text-[13.5px] text-red-700 mt-1 mb-0">{errors[k]}</p> : null);
 
   if (done) {
-    const where = done.channel === "whatsapp" ? `WhatsApp (${v.contact.trim()})` : `email (${v.email.trim()})`;
+    // Show where the reply will come FROM, so families know which number or address to expect.
+    const where = done.channel === "whatsapp" ? `WhatsApp from ${WHATSAPP_DISPLAY}` : `email from ${EMAIL}`;
     return (
       <div className="rounded-xl border border-line bg-mist p-6 md:p-8" role="status">
         <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-navy">
