@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Check, MessageCircle } from "lucide-react";
+import { getUtm } from "@/lib/utm";
 import { trackBookingLinkClick, trackEnquiry, trackWhatsAppClick, whatsappUrl } from "@/lib/whatsapp";
 import { SUBJECTS } from "@/content/subjects";
 import { BOOKING_URL, EMAIL, REPLY_TIME } from "@/content/site";
@@ -88,7 +89,7 @@ export default function BookForm() {
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...v, contact: channel === "whatsapp" ? v.contact : "", subjects, trialSubject, page: from, channel }),
+        body: JSON.stringify({ ...v, contact: channel === "whatsapp" ? v.contact : "", subjects, trialSubject, page: from, channel, utm: getUtm() }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
       if (!res.ok || !data.ok) throw new Error("not saved");

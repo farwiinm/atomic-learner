@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { FaqSection, FinalCta, Hero, Section, Ticks } from "@/components/Blocks";
 import PriceTable from "@/components/PriceTable";
 import BookButton from "@/components/BookButton";
-import { SHOW_PAYMENT_POLICY } from "@/content/flags";
+import { SHOW_PAYMENT_POLICY, SHOW_PORTAL_CLAIMS } from "@/content/flags";
 import { CLASS_LENGTH, FREE_CLASS_LENGTH, PRICES } from "@/content/site";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, pageMeta, serviceLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: `Fees: USD ${PRICES[0].usd} and USD ${PRICES[1].usd} per Class | Tandem Learner`,
-  description: `Live 1:1 online Cambridge and Edexcel classes. USD ${PRICES[0].usd} per class for ${PRICES[0].grades}, USD ${PRICES[1].usd} for ${PRICES[1].grades}. Your first class is free.`,
+  description: `Live 1:1 online Cambridge and Edexcel classes. USD ${PRICES[0].usd} per class for ${PRICES[0].level}, USD ${PRICES[1].usd} for ${PRICES[1].level}. Your first class is free.`,
   path: "/fees",
 });
 
@@ -23,8 +23,8 @@ export default function Fees() {
       <JsonLd data={[breadcrumbLd([{ name: "Fees", path: "/fees" }]), serviceLd({ name: "Live 1:1 online Cambridge and Edexcel tutoring", description: "Live one-to-one online classes. First class free.", path: "/fees" })]} />
       <Hero eyebrow="Fees" h1="Simple fees. First class free." aside={<PriceTable />}>
         <p className="text-[18px] text-muted max-w-[520px] mb-7">
-          Pay per {CLASS_LENGTH} class. The price depends only on the student&apos;s grade, and it is the same for every
-          family. No discounts.
+          Pay per {CLASS_LENGTH} class. The price depends only on the level (O Level and IGCSE, or A Level and IAL), and it is the same
+          for every family. Priced in USD. No discounts.
         </p>
         <BookButton pageCode="FEES" label="Book your free class" />
       </Hero>
@@ -36,7 +36,6 @@ export default function Fees() {
               "A topic check, to see where the student is.",
               "One real lesson.",
               "A few exam-style questions.",
-              "A study plan within 24 hours.",
             ]}
           />
         </div>
@@ -46,9 +45,9 @@ export default function Fees() {
         <div className="max-w-[760px]">
           <Ticks
             items={[
-              "Live one-to-one teaching on Google Meet.",
-              "Free access to our learning platform.",
-              "A monthly progress report for one parent.",
+              "Live one-to-one classes, online.",
+              "Exam-style practice questions on the topic.",
+              ...(SHOW_PORTAL_CLAIMS ? ["Free access to our learning platform.", "A monthly progress report for one parent."] : []),
             ]}
           />
         </div>
@@ -60,7 +59,7 @@ export default function Fees() {
             <table className="w-full text-left text-[15px]">
               <thead>
                 <tr className="bg-mist text-[13px] text-navy/70">
-                  <th className="px-4 py-3 font-semibold">Grades</th>
+                  <th className="px-4 py-3 font-semibold">Level</th>
                   {MONTHLY_CLASSES.map((n) => (
                     <th key={n} className="px-4 py-3 font-semibold">{n} classes a month</th>
                   ))}
@@ -69,7 +68,7 @@ export default function Fees() {
               <tbody>
                 {PRICES.map((p) => (
                   <tr key={p.id} className="border-t border-line">
-                    <td className="px-4 py-3 font-semibold text-navy">{p.grades}</td>
+                    <td className="px-4 py-3 font-semibold text-navy">{p.level}</td>
                     {MONTHLY_CLASSES.map((n) => (
                       <td key={n} className="px-4 py-3">USD {p.usd * n}</td>
                     ))}

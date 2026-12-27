@@ -120,7 +120,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         {a.cta ? (
           <div className="mt-12 rounded-2xl bg-[#0B1E3C] p-8">
             <h2 className="text-xl font-semibold text-white">
-              Want a plan built around your child?
+              Want to try a class?
             </h2>
             <p className="mt-2 text-base text-[#B7C4DE]">
               Live one-to-one online classes. Your first class is free.

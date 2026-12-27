@@ -5,6 +5,7 @@ import PriceTable from "./PriceTable";
 import JsonLd from "./JsonLd";
 import BookButton from "./BookButton";
 import { breadcrumbLd, serviceLd } from "@/lib/seo";
+import { SHOW_PORTAL_CLAIMS } from "@/content/flags";
 import type { FaqItem } from "@/content/faq";
 import { coursesForBoard, type Board } from "@/content/courses";
 
@@ -67,11 +68,10 @@ export default function BoardPage({ c }: { c: BoardContent }) {
         <div className="max-w-[760px]">
           <Ticks
             items={[
-              "Every class is live and one to one, with the same teacher each time.",
-              "Exam-style questions in every class.",
-              "A study plan within 24 hours of your free first class.",
-              "Free access to our learning platform.",
-              "A monthly progress report for one parent.",
+              "Every class is live and one to one.",
+              "A free 1-hour trial class before you pay.",
+              "Exam-style practice questions on the topic.",
+              ...(SHOW_PORTAL_CLAIMS ? ["Free access to our learning platform.", "A monthly progress report for one parent."] : []),
             ]}
           />
         </div>

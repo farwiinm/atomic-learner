@@ -133,7 +133,7 @@ export const articles: Article[] = [
           "Mostly time errors: needs timed practice and a plan for which questions to skip first",
         ],
         p: [
-          "Once you know the type, the fix is clear, and so is how long it is likely to take. If this feels like a lot, a diagnostic assessment with a teacher does the same job in a single session and produces a written plan.",
+          "Once you know the type, the fix is clear, and so is how long it is likely to take. If this feels like a lot, a short diagnostic with a tutor does the same job in a single session.",
         ],
       },
     ],
@@ -256,7 +256,7 @@ export const articles: Article[] = [
         h: "Why a diagnostic first matters",
         p: [
           "A tutor who starts teaching straight away is guessing where the problem is. A short diagnostic at the start, followed by a plan, means every later session is spent on the right topics. It also gives you something concrete to check progress against.",
-          "At Tandem Learner every student starts with a free first class that checks where they stand, gets a study plan within 24 hours, and one parent receives a monthly progress report. If you are comparing options, ask each tutor to explain how they would do the same.",
+          "At Tandem Learner every student starts with a free first class that checks where they stand. If you are comparing options, ask each tutor to explain how they would do the same.",
         ],
       },
     ],

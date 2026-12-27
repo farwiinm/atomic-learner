@@ -1,10 +1,14 @@
 import { WHATSAPP_NUMBER } from "@/content/site";
 import { SUBJECTS } from "@/content/subjects";
+import { getUtm } from "@/lib/utm";
 
-/** wa.me link with a ready-made message. Used by the Book form and the tutor page only. */
+/** wa.me link with a ready-made message. */
 export function whatsappUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
+
+/** Text for the floating button and the "Or WhatsApp us" lines. No page codes in it. */
+export const WHATSAPP_TRIAL_TEXT = "Hi, I'd like a free trial class.\nSubject: ___\nExam date: ___";
 
 /** Page code for a URL path. It travels in the link to the Book page, never in the WhatsApp text. */
 export function pageCodeFor(pathname: string): string {
@@ -42,7 +46,7 @@ export function trackCtaClick(pageCode: string): void {
 
 /** A visitor sent the Book form and it saved. This is the real enquiry (GA4 "generate_lead"). */
 export function trackEnquiry(pageCode: string, replyBy: "whatsapp" | "email"): void {
-  send("generate_lead", { page_code: pageCode, reply_by: replyBy });
+  send("generate_lead", { page_code: pageCode, reply_by: replyBy, ...getUtm() });
 }
 
 /** A visitor tapped "Book here" on the confirmation page to pick a class time themselves. */
@@ -50,7 +54,7 @@ export function trackBookingLinkClick(pageCode: string): void {
   send("booking_link_click", { page_code: pageCode });
 }
 
-/** A visitor tapped the optional "Message us on WhatsApp now" button after sending the form. */
+/** A visitor tapped a WhatsApp button or link (floating button, "Or WhatsApp us" line, or the button after the form). */
 export function trackWhatsAppClick(pageCode: string): void {
-  send("whatsapp_click", { page_code: pageCode });
+  send("whatsapp_click", { page_code: pageCode, ...getUtm() });
 }

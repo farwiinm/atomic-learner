@@ -4,6 +4,7 @@ import { FaqSection, FinalCta, Hero, Section, Steps } from "./Blocks";
 import PriceTable from "./PriceTable";
 import CourseTable from "./CourseTable";
 import BookButton from "./BookButton";
+import WhatsAppLine from "./WhatsAppLine";
 import { FAQ_ITEMS } from "@/content/faq";
 import JsonLd from "./JsonLd";
 import { breadcrumbLd, pageMeta, serviceLd } from "@/lib/seo";
@@ -36,6 +37,7 @@ export default function SubjectPage({ subject }: { subject: Subject }) {
           {subject.blurb} Cambridge and Edexcel. In your time zone.
         </p>
         <BookButton pageCode={code} subject={subject.name} label="Book your free class" />
+        <WhatsAppLine pageCode={code} />
       </Hero>
 
       <Section id="courses" title={`Which ${subject.name} course?`} intro="We teach the course your child will sit.">

@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import StructuredData from "@/components/StructuredData";
 import Analytics from "@/components/Analytics";
+import UtmCapture from "@/components/UtmCapture";
 import { SITE_URL } from "@/content/site";
 
 const body = localFont({
@@ -48,6 +49,7 @@ export default function RootLayout({
       <body className="antialiased">
         <StructuredData />
         <Analytics />
+        <UtmCapture />
         <Header />
         {children}
         <Footer />

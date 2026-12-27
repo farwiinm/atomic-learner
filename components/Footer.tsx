@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import PageBookButton from "./PageBookButton";
-import { EMAIL, FOOTER_LINE, MAIN_NAV, WHATSAPP_DISPLAY } from "@/content/site";
+import { EMAIL, FOOTER_LINE, MAIN_NAV, SOCIAL_LINKS, WHATSAPP_DISPLAY } from "@/content/site";
 import { publishedSubjects } from "@/content/subjects";
 
 const LINKS = [...publishedSubjects().map((s) => ({ href: `/${s.slug}`, label: s.name })), ...MAIN_NAV];
@@ -27,6 +27,13 @@ export default function Footer() {
               </a>
             </li>
             <li className="text-white/80">WhatsApp {WHATSAPP_DISPLAY}</li>
+            {SOCIAL_LINKS.map((s) => (
+              <li key={s.name}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                  {s.name}
+                </a>
+              </li>
+            ))}
           </ul>
           <div className="mt-4">
             <PageBookButton label="Book a free class" size="sm" />

@@ -8,3 +8,9 @@ export const PUBLISH_SUBJECT_PAGES: string[] = ["maths", "physics", "chemistry",
 
 /** Tutor application page (/tutors). */
 export const PUBLISH_TUTORS_PAGE = false;
+
+/** Show the "Your teacher" block and the "Who teaches?" FAQ. Off: no founder credentials on the public site. */
+export const SHOW_TEACHER_BLOCK = false;
+
+/** Show claims that need the portal: learning platform access, monthly progress report. Flip when the portal launches. */
+export const SHOW_PORTAL_CLAIMS = false;

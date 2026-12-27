@@ -28,6 +28,14 @@ export async function POST(req: Request) {
     : [];
   const replyBy = s("channel") === "email" ? "email" : "whatsapp";
   const trialSubject = s("trialSubject", 40);
+  // Campaign tags from the visitor's first landing. Optional. Never blocks a save.
+  const utmIn = (b.utm && typeof b.utm === "object" ? (b.utm as Record<string, unknown>) : {}) as Record<string, unknown>;
+  const u = (k: string) => String(utmIn[k] ?? "").trim().replace(/[^\w\-.~ +%:/]/g, "").slice(0, 100);
+  const utm = { utm_source: u("utm_source"), utm_medium: u("utm_medium"), utm_campaign: u("utm_campaign"), utm_content: u("utm_content") };
+  const utmText = Object.entries(utm)
+    .filter(([, v]) => v)
+    .map(([k, v]) => `${k}=${v}`)
+    .join(" ");
   const topic = s("topic", 200);
 
   const row = {
@@ -50,6 +58,10 @@ export async function POST(req: Request) {
     consent: true,
     trial_subject: trialSubject,
     trial_topic: topic || null,
+    utm_source: utm.utm_source || null,
+    utm_medium: utm.utm_medium || null,
+    utm_campaign: utm.utm_campaign || null,
+    utm_content: utm.utm_content || null,
   };
 
   const valid =
@@ -69,15 +81,29 @@ export async function POST(req: Request) {
   if (url && key) {
     try {
       const supabase = createClient(url, key, { auth: { persistSession: false } });
+      // Try the full row. If a newer column is not in the database yet, drop that group and try again,
+      // keeping the details in existing columns (heard_from, preferred_times). The enquiry is never lost for a missing column.
+      const noUtm = (r: typeof row) => {
+        const { utm_source, utm_medium, utm_campaign, utm_content, ...rest } = r;
+        void utm_source; void utm_medium; void utm_campaign; void utm_content;
+        return { ...rest, heard_from: `${rest.heard_from}${utmText ? ` | ${utmText}` : ""}` };
+      };
+      const noTrial = (r: ReturnType<typeof noUtm>) => {
+        const { trial_subject, trial_topic, ...rest } = r;
+        return { ...rest, preferred_times: `Free class: ${trial_subject}${trial_topic ? `. Topic: ${trial_topic}` : ""}` };
+      };
+      const isColumnError = (m: string) => /column|schema cache|trial_(subject|topic)|utm_/i.test(m);
       let { error } = await supabase.from("enquiries").insert(row);
-      if (error && /trial_(subject|topic)|column|schema cache/i.test(error.message)) {
-        // The two new columns are not in the database yet. Save without them and keep the details in an existing column.
-        const { trial_subject, trial_topic, ...rest } = row;
-        const retry = await supabase
-          .from("enquiries")
-          .insert({ ...rest, preferred_times: `Free class: ${trial_subject}${trial_topic ? `. Topic: ${trial_topic}` : ""}` });
+      if (error && isColumnError(error.message)) {
+        const second = noUtm(row);
+        const retry = await supabase.from("enquiries").insert(second);
         error = retry.error;
-        if (!error) dbStatus = "saved (run the new SQL to add the trial columns)";
+        if (!error) dbStatus = "saved (run the new SQL to add the campaign columns)";
+        else if (isColumnError(error.message)) {
+          const third = await supabase.from("enquiries").insert(noTrial(second));
+          error = third.error;
+          if (!error) dbStatus = "saved (run the new SQL to add the trial and campaign columns)";
+        }
       }
       if (error) {
         console.error("enquiry save failed:", error.message);
@@ -111,6 +137,7 @@ export async function POST(req: Request) {
         `Main topic for the free class: ${row.trial_topic ?? "-"}`,
         `All subjects needed: ${row.subjects.join(", ")}`,
         `Came from page: ${row.heard_from ?? "-"}`,
+        `Campaign: ${utmText || "-"}`,
       ].join("\n");
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",

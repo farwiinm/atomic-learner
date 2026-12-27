@@ -32,7 +32,7 @@ const content: BoardContent = {
   faqs: [
     { q: "Do you teach Edexcel online?", a: "Yes. Every class is live and one to one on Google Meet, in your time zone." },
     { q: "Who registers my child for the exam?", a: "Your family handles exam registration and the exam centre. We teach only." },
-    { q: "How much do Edexcel classes cost?", a: `USD ${PRICES[0].usd} per 1.5-hour class for ${PRICES[0].grades}. USD ${PRICES[1].usd} for ${PRICES[1].grades}. The same price for every family. The first class is free.` },
+    { q: "How much do Edexcel classes cost?", a: `USD ${PRICES[0].usd} per 1.5-hour class for ${PRICES[0].level}. USD ${PRICES[1].usd} for ${PRICES[1].level}, including AS Level. Priced in USD, the same for every family. The first class is free.` },
   ],
   ctaTitle: "Try an Edexcel class for free.",
 };

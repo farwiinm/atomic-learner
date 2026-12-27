@@ -79,13 +79,12 @@ export function Prose({ children }: { children: ReactNode }) {
 export const STEPS: [string, string][] = [
   ["Book your free class", "Fill in a short form. Choose WhatsApp or email, and we send a link to pick your time."],
   ["Free first class", `${FREE_CLASS_LENGTH}: a topic check, one real lesson and a few exam-style questions.`],
-  ["Get the plan", "A study plan lands within 24 hours of the class."],
-  ["Start regular classes", "Live 1:1 on Google Meet, plus a monthly progress report for one parent."],
+  ["Start regular classes", "Live one-to-one classes, online, with exam-style practice questions on the topic."],
 ];
 
 export function Steps() {
   return (
-    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 m-0 p-0 list-none">
+    <ol className="grid sm:grid-cols-3 gap-4 m-0 p-0 list-none">
       {STEPS.map(([title, line], i) => (
         <li key={title} className="bg-white border border-line rounded-xl p-5">
           <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-navy text-[14px] font-bold text-teal">

@@ -7,9 +7,9 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://tandemlear
 export const BUSINESS_NAME = "Tandem Learner";
 
 /* ---- Contact ---- */
-// TODO(founder): replace with the new SIM number once it is live. Digits only, with country code.
-export const WHATSAPP_NUMBER = "94775645076";
-export const WHATSAPP_DISPLAY = "+94 77 564 5076";
+// Digits only, with country code.
+export const WHATSAPP_NUMBER = "94768934976";
+export const WHATSAPP_DISPLAY = "+94 76 893 4976";
 // Enquiries go to hello@. totandemlearner@gmail.com is for bookings and is not shown on the site.
 export const EMAIL = "hello@tandemlearner.com";
 
@@ -22,18 +22,29 @@ export const REPLY_TIME = "within 24 hours";
 
 /** Cal.com page for the free class. Shown after the form is sent, and sent by the founder in replies. */
 export const BOOKING_URL = "https://cal.com/book-a-free-class/free-class-1-hour";
+/**
+ * Priced by level, not by grade.
+ * TODO(founder): does AS Level take the A Level price? Until you answer, AS is shown under the A Level card.
+ */
 export const PRICES = [
-  { id: "g10-11", grades: "Grade 10 and 11", exams: "IGCSE, O Level", usd: 16 },
-  { id: "g12-13", grades: "Grade 12 and 13", exams: "AS and A Level, IAL", usd: 20 },
+  { id: "o-igcse", level: "O Level and IGCSE", covers: "", usd: 11 },
+  { id: "a-ial", level: "A Level and IAL", covers: "Includes AS Level", usd: 14 },
 ] as const;
 export const usd = (n: number) => `USD ${n}`;
 
-/* ---- Teacher: only these claims are allowed ---- */
+/* ---- Teacher block: hidden while SHOW_TEACHER_BLOCK is false (content/flags.ts) ---- */
+// TODO(founder): wording for tutors once the qualification checks are done.
 export const TEACHER = {
   name: "Ms. Fathima",
   claims: ["7+ years of teaching", "MSc in Big Data Analytics", "BSc in Biotechnology"],
 };
 
+/* ---- Social profiles. Facebook is left out until the Page URL is supplied. ---- */
+// TODO(founder): add the Facebook Page URL here when you have it.
+export const SOCIAL_LINKS = [
+  { name: "Instagram", url: "https://instagram.com/tandemlearner" },
+  { name: "TikTok", url: "https://www.tiktok.com/@tandem.learner" },
+] as const;
 export const FOOTER_LINE = "Based in Colombo, Sri Lanka.";
 
 /* ---- Pages in the menu. Subject pages appear only when published (see flags.ts). ---- */

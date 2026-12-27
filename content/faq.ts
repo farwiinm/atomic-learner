@@ -1,14 +1,14 @@
-import { SHOW_PAYMENT_POLICY } from "./flags";
+import { SHOW_PAYMENT_POLICY, SHOW_TEACHER_BLOCK } from "./flags";
 import { PRICES, TEACHER } from "./site";
 
 export type FaqItem = { q: string; a: string };
 
 const [p1, p2] = PRICES;
 
-const ALL: (FaqItem & { paymentPolicy?: boolean })[] = [
+const ALL: (FaqItem & { paymentPolicy?: boolean; teacherBlock?: boolean })[] = [
   {
     q: "What happens in the free class?",
-    a: "A free first class of 1 hour. We check where the student is on the topic, teach one real lesson and try a few exam-style questions. Within 24 hours you get a study plan. No card, no obligation.",
+    a: "A free first class of 1 hour. We check where the student is on the topic, teach one real lesson and try a few exam-style questions. No card, no obligation.",
   },
   {
     q: "Which subjects and levels do you teach?",
@@ -16,7 +16,7 @@ const ALL: (FaqItem & { paymentPolicy?: boolean })[] = [
   },
   {
     q: "How much does a class cost?",
-    a: `USD ${p1.usd} per 1.5-hour class for ${p1.grades} (${p1.exams}). USD ${p2.usd} for ${p2.grades} (${p2.exams}). The same price for every family. The first class is free.`,
+    a: `USD ${p1.usd} per 1.5-hour class for ${p1.level}. USD ${p2.usd} for ${p2.level}, including AS Level. Priced in USD, the same for every family. The first class is free.`,
   },
   {
     q: "Is it one-to-one?",
@@ -24,12 +24,13 @@ const ALL: (FaqItem & { paymentPolicy?: boolean })[] = [
   },
   {
     q: "Who teaches?",
-    // TODO(founder): update when tutors join.
+    // TODO(founder): wording for tutors once the qualification checks are done.
     a: `${TEACHER.name} teaches. ${TEACHER.claims.join(", ")}.`,
+    teacherBlock: true,
   },
   {
     q: "Do you guarantee grades?",
-    a: "No. We promise a plan, regular practice and clear reporting, with a monthly progress report for one parent.",
+    a: "No. We do not promise grades. Every class is live and one to one, with exam-style practice questions on the topic. The first class is free, so you see how it works before you pay.",
   },
   {
     q: "Who registers for the exam?",
@@ -47,4 +48,4 @@ const ALL: (FaqItem & { paymentPolicy?: boolean })[] = [
   },
 ];
 
-export const FAQ_ITEMS: FaqItem[] = ALL.filter((f) => !f.paymentPolicy || SHOW_PAYMENT_POLICY).map(({ q, a }) => ({ q, a }));
+export const FAQ_ITEMS: FaqItem[] = ALL.filter((f) => (!f.paymentPolicy || SHOW_PAYMENT_POLICY) && (!f.teacherBlock || SHOW_TEACHER_BLOCK)).map(({ q, a }) => ({ q, a }));

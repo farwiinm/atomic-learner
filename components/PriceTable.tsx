@@ -67,16 +67,17 @@ export default function PriceTable({ dark = false }: { dark?: boolean }) {
       <div className="grid grid-cols-2 gap-3">
         {PRICES.map((p) => (
           <div key={p.id} className={`rounded-xl border p-4 md:p-5 ${card}`}>
-            <div className={`text-[13px] font-semibold mb-1 ${sub}`}>{p.grades}</div>
+            <div className={`text-[13px] font-semibold mb-1 ${sub}`}>{p.level}</div>
             <div className="text-[28px] md:text-[34px] font-extrabold leading-none">USD {p.usd}</div>
             <div className={`text-[13px] mt-1.5 ${sub}`}>per {CLASS_LENGTH} class</div>
+            {p.covers ? <div className={`text-[12.5px] mt-0.5 ${sub}`}>{p.covers}</div> : null}
             <div className="mt-1 min-h-[20px] text-[14px] font-semibold" aria-live="polite">
               {data && code ? `About ${formatLocal(p.usd, code, data.rates[code])}` : ""}
             </div>
           </div>
         ))}
       </div>
-      <p className={`text-[13.5px] mt-3 mb-0 ${sub}`}>The same price for every family. First class free.</p>
+      <p className={`text-[13.5px] mt-3 mb-0 ${sub}`}>Priced in USD. The same for every family. First class free.</p>
       <div className="mt-2 min-h-[56px]">
         {options.length > 0 && (
           <>
